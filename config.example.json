@@ -1,0 +1,33 @@
+{
+  "_comment": "Copy this to config.json and edit. config.json is gitignored (it holds your personal rules). Restart the collector after changes.",
+
+  "kakaocli_bin": "/opt/homebrew/bin/kakaocli",
+  "key_file": "~/.kakao-dot/key.txt",
+  "inbox": "~/.kakao-dot/inbox.jsonl",
+  "state": "~/.kakao-dot/state.json",
+  "log": "~/.kakao-dot/collector.log",
+
+  "poll_interval": 2,
+  "notify": true,
+  "catchup_window": "2h",
+
+  "rules": {
+    "_comment": "Priority (high -> low): ignore_room_ids / ignore_rooms -> important_rooms -> important_senders -> keywords -> direct -> mention -> catch_all. Ignore always wins.",
+
+    "catch_all_except_ignore": true,
+    "_catch_all_note": "true: every message that is NOT ignored is passed to the inbox as a 'candidate' for a downstream LLM to judge. Strong signals below still get a specific label (and a desktop notification); candidates are collected silently.",
+
+    "ignore_rooms": [],
+    "_ignore_rooms_note": "Substring match on room name. Only works for rooms whose name is stored in the DB (1:1 chats, and group rooms given an explicit title). Openchats/untitled groups show as (unknown) — use ignore_room_ids for those.",
+
+    "ignore_room_ids": [],
+    "_ignore_room_ids_note": "Exact numeric chat_id to ignore. Use for openchats/groups whose name isn't in the DB.",
+
+    "important_rooms": [],
+    "important_senders": [],
+    "keywords": ["급", "긴급", "중요", "입금", "송금", "계좌", "계약", "마감", "오늘까지", "확인 부탁", "회신"],
+
+    "direct_is_important": false,
+    "group_mention_is_important": true
+  }
+}

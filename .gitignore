@@ -1,0 +1,17 @@
+# Personal config (holds your own rooms/senders/ids). Start from config.example.json.
+config.json
+
+# LLM-reporter prompt (personal workflow)
+DOT_REPORT.md
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs / local state (these live in ~/.kakao-dot, but ignore here too just in case)
+*.log
+inbox.jsonl
+state.json
+
+# macOS
+.DS_Store

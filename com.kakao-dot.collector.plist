@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kakao-dot.collector</string>
+
+    <!-- Edit all paths below for your machine.
+         ProgramArguments[0] must be the REAL python binary (resolve it with
+         `readlink -f /opt/homebrew/bin/python3`) and that exact binary must be
+         granted Full Disk Access. Replace /ABSOLUTE/PATH/TO/kakao-dot and
+         /PATH/TO/python accordingly. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/PATH/TO/python</string>
+        <string>/ABSOLUTE/PATH/TO/kakao-dot/collector.py</string>
+        <string>--config</string>
+        <string>/ABSOLUTE/PATH/TO/kakao-dot/config.json</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/ABSOLUTE/PATH/TO/kakao-dot</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/kakao-dot.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/kakao-dot.err.log</string>
+</dict>
+</plist>
